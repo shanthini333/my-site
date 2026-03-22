@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Logo Showcase — Nagaraja MA J</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=DM+Mono:wght@300;400&family=DM+Sans:opsz,wght@9..40,300;9..40,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream:   #F7F3EC;
+      --ink:     #13110E;
+      --gold:    #B8831F;
+      --border:  #DDD7CB;
+      --muted:   #8C867D;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #EDEDEA;
+      font-family: 'DM Sans', sans-serif;
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── PAGE HEADER ── */
+    .page-header {
+      padding: 3.5rem 3rem 2rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--cream);
+    }
+    .page-header h1 {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      font-weight: 300;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.4rem;
+    }
+    .page-header p {
+      font-size: 0.82rem;
+      color: var(--muted);
+      letter-spacing: 0.01em;
+    }
+
+    /* ── LAYOUT ── */
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3.5rem 3rem 5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 4rem;
+    }
+
+    /* ── LOGO SECTION ── */
+    .logo-section { display: flex; flex-direction: column; gap: 1.5rem; }
+
+    .logo-section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .logo-section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .logo-section-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      max-width: 60ch;
+      line-height: 1.6;
+      margin-top: -0.5rem;
+    }
+
+    /* ── COMPARISON GRID ── */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      border-radius: 3px;
+    }
+
+    .compare-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.5rem;
+      padding: 3.5rem;
+    }
+    .compare-cell.light-bg {
+      background: var(--cream);
+      border-right: 1px solid var(--border);
+    }
+    .compare-cell.dark-bg {
+      background: #13110E;
+    }
+
+    /* Size variants row */
+    .compare-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      border-radius: 3px;
+    }
+    .compare-row-cell {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 3rem 2.5rem;
+      gap: 2rem;
+    }
+    .compare-row-cell.light-bg { background: var(--cream); border-right: 1px solid var(--border); }
+    .compare-row-cell.dark-bg  { background: #13110E; }
+
+    /* ── BG LABELS ── */
+    .bg-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.58rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .light-bg .bg-label { color: var(--muted); }
+    .dark-bg  .bg-label { color: rgba(247,243,236,0.28); }
+
+    /* ── LOGO WRAPPER — controls currentColor ── */
+    .logo-wrap-light { color: #13110E; display: flex; align-items: center; }
+    .logo-wrap-dark  { color: #F7F3EC; display: flex; align-items: center; }
+
+    /* Size variants */
+    .logo-size-lg  svg { width: auto; height: 58px; }
+    .logo-size-md  svg { width: auto; height: 36px; }
+    .logo-size-sm  svg { width: auto; height: 22px; }
+    .logo-size-xs  svg { width: auto; height: 14px; }
+
+    .size-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.55rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .light-bg .size-label { color: rgba(19,17,14,0.3); }
+    .dark-bg  .size-label { color: rgba(247,243,236,0.2); }
+
+    /* ── SIZE ROW ── */
+    .sizes-section { display: flex; flex-direction: column; gap: 1.5rem; }
+    .sizes-section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.58rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .sizes-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .sizes-cell {
+      padding: 2.5rem 3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    .sizes-cell.light-bg { background: var(--cream); border-right: 1px solid var(--border); }
+    .sizes-cell.dark-bg  { background: #13110E; }
+    .size-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    /* ── DIVIDER ── */
+    hr {
+      border: none;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="page-header">
+    <h1>Logo Showcase · Nagaraja MA J</h1>
+    <p>Two logo options shown on light and dark backgrounds · Select the one that best represents your brand</p>
+  </header>
+
+  <main>
+
+    <!-- ══════════════════════ LOGO V1 ══════════════════════ -->
+    <section class="logo-section">
+      <div class="logo-section-label">Logo 01 — Mark + Wordmark</div>
+      <p class="logo-section-desc">
+        A precision diamond mark bisected by a gold equator line — representing a clear path forward.
+        Paired with the name in Cormorant Garamond light + DM Mono subtitle.
+      </p>
+
+      <div class="compare-grid">
+
+        <!-- Light background -->
+        <div class="compare-cell light-bg">
+          <span class="bg-label">Light background</span>
+          <div class="logo-wrap-light logo-size-lg">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 58" role="img" aria-label="Nagaraja MA J logo">
+              <defs>
+                <style>
+                  .v1-name { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 21px; font-weight: 300; letter-spacing: 3.5px; fill: currentColor; }
+                  .v1-sub  { font-family: 'DM Mono', monospace; font-size: 7.5px; font-weight: 300; letter-spacing: 2.8px; fill: #B8831F; }
+                </style>
+              </defs>
+              <path d="M21,4 L40,29 L21,54 L2,29 Z" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="miter"/>
+              <line x1="2" y1="29" x2="40" y2="29" stroke="#B8831F" stroke-width="1.25"/>
+              <text x="56" y="30" class="v1-name">NAGARAJA</text>
+              <line x1="56" y1="38" x2="238" y2="38" stroke="#B8831F" stroke-width="0.6" opacity="0.55"/>
+              <text x="56" y="50" class="v1-sub">MA J  ·  SENIOR ENGINEER</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Dark background -->
+        <div class="compare-cell dark-bg">
+          <span class="bg-label">Dark background</span>
+          <div class="logo-wrap-dark logo-size-lg">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 58" role="img" aria-label="Nagaraja MA J logo">
+              <path d="M21,4 L40,29 L21,54 L2,29 Z" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="miter"/>
+              <line x1="2" y1="29" x2="40" y2="29" stroke="#B8831F" stroke-width="1.25"/>
+              <text x="56" y="30" font-family="'Cormorant Garamond', Georgia, serif" font-size="21" font-weight="300" letter-spacing="3.5" fill="currentColor">NAGARAJA</text>
+              <line x1="56" y1="38" x2="238" y2="38" stroke="#B8831F" stroke-width="0.6" opacity="0.55"/>
+              <text x="56" y="50" font-family="'DM Mono', monospace" font-size="7.5" font-weight="300" letter-spacing="2.8" fill="#B8831F">MA J  ·  SENIOR ENGINEER</text>
+            </svg>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Size scale — Logo V1 -->
+      <div class="sizes-grid">
+        <div class="sizes-cell light-bg">
+          <span class="bg-label">Scale check — light</span>
+          <div class="size-row">
+            <span class="size-label">Large (58px)</span>
+            <div class="logo-wrap-light logo-size-lg">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 58"><path d="M21,4 L40,29 L21,54 L2,29 Z" fill="none" stroke="currentColor" stroke-width="1.25"/><line x1="2" y1="29" x2="40" y2="29" stroke="#B8831F" stroke-width="1.25"/><text x="56" y="30" font-family="'Cormorant Garamond',Georgia,serif" font-size="21" font-weight="300" letter-spacing="3.5" fill="currentColor">NAGARAJA</text><line x1="56" y1="38" x2="238" y2="38" stroke="#B8831F" stroke-width="0.6" opacity="0.55"/><text x="56" y="50" font-family="'DM Mono',monospace" font-size="7.5" letter-spacing="2.8" fill="#B8831F">MA J  ·  SENIOR ENGINEER</text></svg>
+            </div>
+          </div>
+          <div class="size-row">
+            <span class="size-label">Medium (36px)</span>
+            <div class="logo-wrap-light logo-size-md">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 58"><path d="M21,4 L40,29 L21,54 L2,29 Z" fill="none" stroke="currentColor" stroke-width="1.25"/><line x1="2" y1="29" x2="40" y2="29" stroke="#B8831F" stroke-width="1.25"/><text x="56" y="30" font-family="'Cormorant Garamond',Georgia,serif" font-size="21" font-weight="300" letter-spacing="3.5" fill="currentColor">NAGARAJA</text><line x1="56" y1="38" x2="238" y2="38" stroke="#B8831F" stroke-width="0.6" opacity="0.55"/><text x="56" y="50" font-family="'DM Mono',monospace" font-size="7.5" letter-spacing="2.8" fill="#B8831F">MA J  ·  SENIOR ENGINEER</text></svg>
+            </div>
+          </div>
+          <div class="size-row">
+            <span class="size-label">Small (22px)</span>
+            <div class="logo-wrap-light logo-size-sm">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 58"><path d="M21,4 L40,29 L21,54 L2,29 Z" fill="none" stroke="currentColor" stroke-width="1.25"/><line x1="2" y1="29" x2="40" y2="29" stroke="#B8831F" stroke-width="1.25"/><text x="56" y="30" font-family="'Cormorant Garamond',Georgia,serif" font-size="21" font-weight="300" letter-spacing="3.5" fill="currentColor">NAGARAJA</text><line x1="56" y1="38" x2="238" y2="38" stroke="#B8831F" stroke-width="0.6" opacity="0.55"/><text x="56" y="50" font-family="'DM Mono',monospace" font-size="7.5" letter-spacing="2.8" fill="#B8831F">MA J  ·  SENIOR ENGINEER</text></svg>
+            </div>
+          </div>
+        </div>
+        <div class="sizes-cell dark-bg">
+          <span class="bg-label">Scale check — dark</span>
+          <div class="size-row">
+            <span class="size-label">Large (58px)</span>
+            <div class="logo-wrap-dark logo-size-lg">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 58"><path d="M21,4 L40,29 L21,54 L2,29 Z" fill="none" stroke="currentColor" stroke-width="1.25"/><line x1="2" y1="29" x2="40" y2="29" stroke="#B8831F" stroke-width="1.25"/><text x="56" y="30" font-family="'Cormorant Garamond',Georgia,serif" font-size="21" font-weight="300" letter-spacing="3.5" fill="currentColor">NAGARAJA</text><line x1="56" y1="38" x2="238" y2="38" stroke="#B8831F" stroke-width="0.6" opacity="0.55"/><text x="56" y="50" font-family="'DM Mono',monospace" font-size="7.5" letter-spacing="2.8" fill="#B8831F">MA J  ·  SENIOR ENGINEER</text></svg>
+            </div>
+          </div>
+          <div class="size-row">
+            <span class="size-label">Medium (36px)</span>
+            <div class="logo-wrap-dark logo-size-md">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 58"><path d="M21,4 L40,29 L21,54 L2,29 Z" fill="none" stroke="currentColor" stroke-width="1.25"/><line x1="2" y1="29" x2="40" y2="29" stroke="#B8831F" stroke-width="1.25"/><text x="56" y="30" font-family="'Cormorant Garamond',Georgia,serif" font-size="21" font-weight="300" letter-spacing="3.5" fill="currentColor">NAGARAJA</text><line x1="56" y1="38" x2="238" y2="38" stroke="#B8831F" stroke-width="0.6" opacity="0.55"/><text x="56" y="50" font-family="'DM Mono',monospace" font-size="7.5" letter-spacing="2.8" fill="#B8831F">MA J  ·  SENIOR ENGINEER</text></svg>
+            </div>
+          </div>
+          <div class="size-row">
+            <span class="size-label">Small (22px)</span>
+            <div class="logo-wrap-dark logo-size-sm">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 58"><path d="M21,4 L40,29 L21,54 L2,29 Z" fill="none" stroke="currentColor" stroke-width="1.25"/><line x1="2" y1="29" x2="40" y2="29" stroke="#B8831F" stroke-width="1.25"/><text x="56" y="30" font-family="'Cormorant Garamond',Georgia,serif" font-size="21" font-weight="300" letter-spacing="3.5" fill="currentColor">NAGARAJA</text><line x1="56" y1="38" x2="238" y2="38" stroke="#B8831F" stroke-width="0.6" opacity="0.55"/><text x="56" y="50" font-family="'DM Mono',monospace" font-size="7.5" letter-spacing="2.8" fill="#B8831F">MA J  ·  SENIOR ENGINEER</text></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <hr />
+
+    <!-- ══════════════════════ LOGO V2 ══════════════════════ -->
+    <section class="logo-section">
+      <div class="logo-section-label">Logo 02 — Typographic Only</div>
+      <p class="logo-section-desc">
+        The name in Cormorant Garamond light, framed top and bottom by precision gold rules.
+        No icon — the typography is the identity. Works well at medium-to-large sizes.
+      </p>
+
+      <div class="compare-grid">
+
+        <!-- Light background -->
+        <div class="compare-cell light-bg">
+          <span class="bg-label">Light background</span>
+          <div class="logo-wrap-light logo-size-lg">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 62" role="img" aria-label="Nagaraja MA J typographic logo">
+              <defs>
+                <style>
+                  .v2-name { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 30px; font-weight: 300; letter-spacing: 7px; fill: currentColor; text-anchor: middle; }
+                  .v2-sub  { font-family: 'DM Mono', monospace; font-size: 7.5px; font-weight: 300; letter-spacing: 3px; fill: #B8831F; text-anchor: middle; }
+                </style>
+              </defs>
+              <line x1="12" y1="10" x2="268" y2="10" stroke="#B8831F" stroke-width="0.75"/>
+              <text x="137" y="42" class="v2-name">NAGARAJA</text>
+              <line x1="12" y1="50" x2="268" y2="50" stroke="#B8831F" stroke-width="0.75"/>
+              <text x="140" y="61" class="v2-sub">MA J  ·  SENIOR ENGINEER</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Dark background -->
+        <div class="compare-cell dark-bg">
+          <span class="bg-label">Dark background</span>
+          <div class="logo-wrap-dark logo-size-lg">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 62" role="img" aria-label="Nagaraja MA J typographic logo">
+              <line x1="12" y1="10" x2="268" y2="10" stroke="#B8831F" stroke-width="0.75"/>
+              <text x="137" y="42" font-family="'Cormorant Garamond',Georgia,serif" font-size="30" font-weight="300" letter-spacing="7" fill="currentColor" text-anchor="middle">NAGARAJA</text>
+              <line x1="12" y1="50" x2="268" y2="50" stroke="#B8831F" stroke-width="0.75"/>
+              <text x="140" y="61" font-family="'DM Mono',monospace" font-size="7.5" letter-spacing="3" fill="#B8831F" text-anchor="middle">MA J  ·  SENIOR ENGINEER</text>
+            </svg>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Size scale — Logo V2 -->
+      <div class="sizes-grid">
+        <div class="sizes-cell light-bg">
+          <span class="bg-label">Scale check — light</span>
+          <div class="size-row">
+            <span class="size-label">Large (58px)</span>
+            <div class="logo-wrap-light logo-size-lg">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 62"><line x1="12" y1="10" x2="268" y2="10" stroke="#B8831F" stroke-width="0.75"/><text x="137" y="42" font-family="'Cormorant Garamond',Georgia,serif" font-size="30" font-weight="300" letter-spacing="7" fill="currentColor" text-anchor="middle">NAGARAJA</text><line x1="12" y1="50" x2="268" y2="50" stroke="#B8831F" stroke-width="0.75"/><text x="140" y="61" font-family="'DM Mono',monospace" font-size="7.5" letter-spacing="3" fill="#B8831F" text-anchor="middle">MA J  ·  SENIOR ENGINEER</text></svg>
+            </div>
+          </div>
+          <div class="size-row">
+            <span class="size-label">Medium (36px)</span>
+            <div class="logo-wrap-light logo-size-md">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 62"><line x1="12" y1="10" x2="268" y2="10" stroke="#B8831F" stroke-width="0.75"/><text x="137" y="42" font-family="'Cormorant Garamond',Georgia,serif" font-size="30" font-weight="300" letter-spacing="7" fill="currentColor" text-anchor="middle">NAGARAJA</text><line x1="12" y1="50" x2="268" y2="50" stroke="#B8831F" stroke-width="0.75"/><text x="140" y="61" font-family="'DM Mono',monospace" font-size="7.5" letter-spacing="3" fill="#B8831F" text-anchor="middle">MA J  ·  SENIOR ENGINEER</text></svg>
+            </div>
+          </div>
+          <div class="size-row">
+            <span class="size-label">Small (22px)</span>
+            <div class="logo-wrap-light logo-size-sm">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 62"><line x1="12" y1="10" x2="268" y2="10" stroke="#B8831F" stroke-width="0.75"/><text x="137" y="42" font-family="'Cormorant Garamond',Georgia,serif" font-size="30" font-weight="300" letter-spacing="7" fill="currentColor" text-anchor="middle">NAGARAJA</text><line x1="12" y1="50" x2="268" y2="50" stroke="#B8831F" stroke-width="0.75"/><text x="140" y="61" font-family="'DM Mono',monospace" font-size="7.5" letter-spacing="3" fill="#B8831F" text-anchor="middle">MA J  ·  SENIOR ENGINEER</text></svg>
+            </div>
+          </div>
+        </div>
+        <div class="sizes-cell dark-bg">
+          <span class="bg-label">Scale check — dark</span>
+          <div class="size-row">
+            <span class="size-label">Large (58px)</span>
+            <div class="logo-wrap-dark logo-size-lg">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 62"><line x1="12" y1="10" x2="268" y2="10" stroke="#B8831F" stroke-width="0.75"/><text x="137" y="42" font-family="'Cormorant Garamond',Georgia,serif" font-size="30" font-weight="300" letter-spacing="7" fill="currentColor" text-anchor="middle">NAGARAJA</text><line x1="12" y1="50" x2="268" y2="50" stroke="#B8831F" stroke-width="0.75"/><text x="140" y="61" font-family="'DM Mono',monospace" font-size="7.5" letter-spacing="3" fill="#B8831F" text-anchor="middle">MA J  ·  SENIOR ENGINEER</text></svg>
+            </div>
+          </div>
+          <div class="size-row">
+            <span class="size-label">Medium (36px)</span>
+            <div class="logo-wrap-dark logo-size-md">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 62"><line x1="12" y1="10" x2="268" y2="10" stroke="#B8831F" stroke-width="0.75"/><text x="137" y="42" font-family="'Cormorant Garamond',Georgia,serif" font-size="30" font-weight="300" letter-spacing="7" fill="currentColor" text-anchor="middle">NAGARAJA</text><line x1="12" y1="50" x2="268" y2="50" stroke="#B8831F" stroke-width="0.75"/><text x="140" y="61" font-family="'DM Mono',monospace" font-size="7.5" letter-spacing="3" fill="#B8831F" text-anchor="middle">MA J  ·  SENIOR ENGINEER</text></svg>
+            </div>
+          </div>
+          <div class="size-row">
+            <span class="size-label">Small (22px)</span>
+            <div class="logo-wrap-dark logo-size-sm">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 62"><line x1="12" y1="10" x2="268" y2="10" stroke="#B8831F" stroke-width="0.75"/><text x="137" y="42" font-family="'Cormorant Garamond',Georgia,serif" font-size="30" font-weight="300" letter-spacing="7" fill="currentColor" text-anchor="middle">NAGARAJA</text><line x1="12" y1="50" x2="268" y2="50" stroke="#B8831F" stroke-width="0.75"/><text x="140" y="61" font-family="'DM Mono',monospace" font-size="7.5" letter-spacing="3" fill="#B8831F" text-anchor="middle">MA J  ·  SENIOR ENGINEER</text></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <hr />
+
+    <!-- ══════════════════════ SIDE BY SIDE ══════════════════════ -->
+    <section class="logo-section">
+      <div class="logo-section-label">Both logos — final comparison</div>
+      <p class="logo-section-desc">
+        Logo 01 is the stronger choice for nav bars, email signatures, and anywhere a compact identity mark is needed.
+        Logo 02 works best as a headline treatment — presentations, document headers, section dividers.
+      </p>
+
+      <div class="compare-grid">
+        <div class="compare-cell light-bg" style="gap: 2.5rem;">
+          <span class="bg-label">Both on light</span>
+          <div style="display:flex;flex-direction:column;gap:2.5rem;">
+            <div>
+              <div style="font-family:'DM Mono',monospace;font-size:0.55rem;letter-spacing:0.1em;text-transform:uppercase;color:#B8831F;margin-bottom:1rem;">Logo 01</div>
+              <div class="logo-wrap-light logo-size-lg">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 58"><path d="M21,4 L40,29 L21,54 L2,29 Z" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="miter"/><line x1="2" y1="29" x2="40" y2="29" stroke="#B8831F" stroke-width="1.25"/><text x="56" y="30" font-family="'Cormorant Garamond',Georgia,serif" font-size="21" font-weight="300" letter-spacing="3.5" fill="currentColor">NAGARAJA</text><line x1="56" y1="38" x2="238" y2="38" stroke="#B8831F" stroke-width="0.6" opacity="0.55"/><text x="56" y="50" font-family="'DM Mono',monospace" font-size="7.5" letter-spacing="2.8" fill="#B8831F">MA J  ·  SENIOR ENGINEER</text></svg>
+              </div>
+            </div>
+            <div>
+              <div style="font-family:'DM Mono',monospace;font-size:0.55rem;letter-spacing:0.1em;text-transform:uppercase;color:#B8831F;margin-bottom:1rem;">Logo 02</div>
+              <div class="logo-wrap-light logo-size-lg">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 62"><line x1="12" y1="10" x2="268" y2="10" stroke="#B8831F" stroke-width="0.75"/><text x="137" y="42" font-family="'Cormorant Garamond',Georgia,serif" font-size="30" font-weight="300" letter-spacing="7" fill="currentColor" text-anchor="middle">NAGARAJA</text><line x1="12" y1="50" x2="268" y2="50" stroke="#B8831F" stroke-width="0.75"/><text x="140" y="61" font-family="'DM Mono',monospace" font-size="7.5" letter-spacing="3" fill="#B8831F" text-anchor="middle">MA J  ·  SENIOR ENGINEER</text></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="compare-cell dark-bg" style="gap: 2.5rem;">
+          <span class="bg-label">Both on dark</span>
+          <div style="display:flex;flex-direction:column;gap:2.5rem;">
+            <div>
+              <div style="font-family:'DM Mono',monospace;font-size:0.55rem;letter-spacing:0.1em;text-transform:uppercase;color:#B8831F;margin-bottom:1rem;opacity:0.7;">Logo 01</div>
+              <div class="logo-wrap-dark logo-size-lg">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 58"><path d="M21,4 L40,29 L21,54 L2,29 Z" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="miter"/><line x1="2" y1="29" x2="40" y2="29" stroke="#B8831F" stroke-width="1.25"/><text x="56" y="30" font-family="'Cormorant Garamond',Georgia,serif" font-size="21" font-weight="300" letter-spacing="3.5" fill="currentColor">NAGARAJA</text><line x1="56" y1="38" x2="238" y2="38" stroke="#B8831F" stroke-width="0.6" opacity="0.55"/><text x="56" y="50" font-family="'DM Mono',monospace" font-size="7.5" letter-spacing="2.8" fill="#B8831F">MA J  ·  SENIOR ENGINEER</text></svg>
+              </div>
+            </div>
+            <div>
+              <div style="font-family:'DM Mono',monospace;font-size:0.55rem;letter-spacing:0.1em;text-transform:uppercase;color:#B8831F;margin-bottom:1rem;opacity:0.7;">Logo 02</div>
+              <div class="logo-wrap-dark logo-size-lg">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 62"><line x1="12" y1="10" x2="268" y2="10" stroke="#B8831F" stroke-width="0.75"/><text x="137" y="42" font-family="'Cormorant Garamond',Georgia,serif" font-size="30" font-weight="300" letter-spacing="7" fill="currentColor" text-anchor="middle">NAGARAJA</text><line x1="12" y1="50" x2="268" y2="50" stroke="#B8831F" stroke-width="0.75"/><text x="140" y="61" font-family="'DM Mono',monospace" font-size="7.5" letter-spacing="3" fill="#B8831F" text-anchor="middle">MA J  ·  SENIOR ENGINEER</text></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+</body>
+</html>
